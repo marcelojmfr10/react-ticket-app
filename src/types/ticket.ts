@@ -3,6 +3,6 @@ export interface Ticket {
   prefix: string;
   number: number;
   deskNumber: number | undefined;
-  createdAt: Date;
-  servedAt: Date | null;
+  createdAt: number;
+  servedAt: number | undefined;
 }
