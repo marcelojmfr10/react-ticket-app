@@ -1,75 +1,55 @@
-# React + TypeScript + Vite
+# 04-ticket-app
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Cliente React de sistema de turnos en tiempo real.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Bun
+- React 19.2.0
+- Vite 7.2.4
+- TypeScript 5.9.3
+- Tailwind CSS 4.1.18
+- React Router 7.11.0
 
-## React Compiler
+## Arquitectura
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Estado de la cola recibido por WebSocket; rutas con React Router.
+- Clima con Open-Meteo.
 
-Note: This will impact Vite dev & build performances.
+### Estructura
 
-## Expanding the ESLint configuration
+| Ruta | Contenido |
+|---|---|
+| `src/pages/` | Welcome, Kiosk, DeskSelect, Desk, Board |
+| `src/context/ · src/hooks/` | WebSocket y `useSocketTicket` |
+| `src/components/ · src/layouts/` | UI, clima, YouTube |
+| `src/utils/ · src/types/` | Formato y tipos |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Puesta en marcha
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+bun install
+cp .env.template .env   # completar valores
+bun run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Variables de entorno
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Definidas a partir de `.env.template`:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `VITE_WEATHER_LAT`
+- `VITE_WEATHER_LON`
+- `VITE_WEATHER_LABEL`
+
+## Scripts
+
+| Comando | Ejecuta |
+|---|---|
+| `bun run dev` | `vite` |
+| `bun run build` | `tsc -b && vite build` |
+| `bun run lint` | `eslint .` |
+| `bun run preview` | `vite preview` |
+
+## Notas
+
+- Requiere `Bun-Servers/04-ticket-app` (`ws://localhost:3200`).
